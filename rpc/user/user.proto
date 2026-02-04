@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package user;
+
+option go_package = "./user";
+
+// 登录请求
+message UserLoginReq {
+  string username = 1;
+  string password = 2;
+}
+// 登录响应
+message UserLoginResp {
+  int64 UserId =1;
+  string UserName = 2;
+}
+
+
+message UserInfoReq {
+  int32 userId = 1;
+}
+message UserInfoResp {
+  string username = 1;
+  string nickname = 2;
+  string headerImg =3;
+}
+
+
+
+message UserDeleteReq {
+  int32 userId = 1;
+}
+message UserDeleteResp {
+}
+
+// 用户服务
+service User {
+  rpc UserLogin (UserLoginReq) returns (UserLoginResp);
+  rpc UserInfo (UserInfoReq) returns (UserInfoResp);
+  rpc UserDel (UserDeleteReq) returns (UserDeleteResp);
+}

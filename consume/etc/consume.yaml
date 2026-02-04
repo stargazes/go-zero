@@ -1,0 +1,49 @@
+Name: user.consume
+
+# RabbitMQ 配置
+RabbitMQ:
+  Username: myuser
+  Password: mypass
+  Host: 192.168.5.202
+  Port: 5672
+  VHost: /
+  Exchanges:
+    - Name: user.exchange
+      Type: topic
+      Durable: true
+      AutoDelete: false
+      Internal: false
+      NoWait: false
+      Queues:
+        - Name: user.login.queue
+          AutoAck: false
+          AutoDelete: false
+          Exclusive: false
+          NoLocal: false
+          NoWait: false
+          BindKey: user.*
+        - Name: user.logout.queue
+          AutoAck: false
+          AutoDelete: false
+          Exclusive: false
+          NoLocal: false
+          NoWait: false
+          BindKey: user.*
+
+# User RPC 配置
+UserRpc:
+  Etcd:
+    Hosts:
+      - 192.168.5.202:2379
+    Key: user.rpc
+
+# 数据库配置
+DB:
+  DataSource: "root:Dfs@168@tcp(192.168.5.15:3306)/agri?charset=utf8mb4&parseTime=True&loc=Local"
+
+# Redis 配置
+RedisConf:
+  Host: redis.dap.5gfd.com.cn:6379
+  Type: node
+  Pass: "123dFs168"
+

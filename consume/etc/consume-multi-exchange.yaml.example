@@ -1,0 +1,81 @@
+Name: user.consume
+
+# RabbitMQ 配置 - 支持多个 Exchange
+RabbitMQ:
+  Username: myuser
+  Password: mypass
+  Host: 192.168.5.202
+  Port: 5672
+  VHost: /
+  Exchanges:
+    # 用户相关的 Exchange
+    - Name: user.exchange
+      Type: direct
+      Durable: true
+      AutoDelete: false
+      Internal: false
+      NoWait: false
+      Queues:
+        - Name: user.login.queue
+          AutoAck: false
+          AutoDelete: false
+          Exclusive: false
+          NoLocal: false
+          NoWait: false
+          BindKey: user.login
+        - Name: user.logout.queue
+          AutoAck: false
+          AutoDelete: false
+          Exclusive: false
+          NoLocal: false
+          NoWait: false
+          BindKey: user.logout
+    
+    # 订单相关的 Exchange
+    - Name: order.exchange
+      Type: topic
+      Durable: true
+      AutoDelete: false
+      Internal: false
+      NoWait: false
+      Queues:
+        - Name: order.notification.queue
+          AutoAck: false
+          AutoDelete: false
+          Exclusive: false
+          NoLocal: false
+          NoWait: false
+          BindKey: order.*  # 订阅所有订单事件
+    
+    # 日志相关的 Exchange（广播模式）
+    - Name: log.exchange
+      Type: fanout
+      Durable: true
+      AutoDelete: false
+      Internal: false
+      NoWait: false
+      Queues:
+        - Name: log.file.queue
+          AutoAck: true
+          AutoDelete: false
+          Exclusive: false
+          NoLocal: false
+          NoWait: false
+          BindKey: ""  # fanout 模式不需要 BindKey
+
+# User RPC 配置
+UserRpc:
+  Etcd:
+    Hosts:
+      - 192.168.5.202:2379
+    Key: user.rpc
+
+# 数据库配置
+DB:
+  DataSource: "root:Dfs@168@tcp(192.168.5.15:3306)/agri?charset=utf8mb4&parseTime=True&loc=Local"
+
+# Redis 配置
+RedisConf:
+  Host: redis.dap.5gfd.com.cn:6379
+  Type: node
+  Pass: "123dFs168"

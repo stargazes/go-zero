@@ -1,0 +1,51 @@
+syntax = "v1"
+
+type (
+	// 定义登录接口的请求体
+	LoginReq {
+		Username string `json:"username"`
+		Password string `json:"password"`
+	}
+	// 定义登录接口的响应体
+	LoginResp {
+		Id       int64  `json:"id"`
+		Name     string `json:"name"`
+		Token    string `json:"token"`
+		ExpireAt int64  `json:"expireAt"`
+	}
+)
+
+type (
+	// 定义用户信息接口的请求体
+	InfoReq {
+		Id int64 `path:"id"`
+	}
+	// 定义用户信息接口的响应体
+	InfoResp {
+		Username  string `json:"username"`
+		NickName  string `json:"nickname"`
+		HeaderImg string `json:"headerimg"`
+	}
+)
+
+// 定义 HTTP 服务
+// 微服务名称为 user，生成的代码目录和配置文件将和 user 值相关
+service user {
+	// 定义 http.HandleFunc 转换的 go 文件名称及方法
+	@handler Login
+	// 定义接口
+	// 请求方法为 post
+	// 路由为 /user/login
+	// 请求体为 LoginReq
+	// 响应体为 LoginResp，响应体必须有 returns 关键字修饰
+	post /user/login (LoginReq) returns (LoginResp)
+}
+
+@server (
+	jwt: Auth
+)
+service user {
+	@handler Info
+	get /user/info/:id (InfoReq) returns (InfoResp)
+}
+

@@ -1,0 +1,13 @@
+Name: user
+Host: 0.0.0.0
+Port: 8888
+UserRpc:
+  Etcd:
+    Hosts:
+      - 192.168.5.202:2379
+    Key: user.rpc
+
+Auth:
+  AccessSecret: abcddfsdfsdf
+  AccessExpire: 3600
+
